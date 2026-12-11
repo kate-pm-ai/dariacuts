@@ -363,6 +363,8 @@ def main():
     shutil.copytree(ROOT / "vendor", docs, dirs_exist_ok=True)
     (docs / ".nojekyll").write_text("")
     build_viewer(docs)
+    # Standalone preview batches are published on Pages and kept out of the site archive.
+    shutil.copytree(ROOT / "preview-batches", docs / "preview", dirs_exist_ok=True)
 
     readme = (ROOT / "tools" / "README-alexey.txt").read_text()
     pages_list = "\n".join(f"  {p['url']}  ->  {out_path(Path(''), p)}" for p in CFG["pages"])
